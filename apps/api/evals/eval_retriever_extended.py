@@ -38,7 +38,7 @@ def context_recall_id_based(run, example):
 
     score = len(retrieved_context_ids & reference_context_ids) / len(reference_context_ids) if reference_context_ids else 0.0
 
-    return score
+    return scorem
 
 
 def ragas_faithfulness(run):

@@ -1,7 +1,7 @@
 from pydantic import BaseModel, Field
 from typing import Annotated, List, Any
 from operator import add
-from api.agents.agents import RAGUsedContext, product_qna_agent, shopping_cart_agent, warehouse_manager_agent, coordinator_agent, Delegation
+from api.agents.agents import RAGUsedContext, product_qna_agent, shopping_cart_agent, warehouse_manager_agent, coordinator_agent
 from api.agents.tools import get_formatted_item_context, get_formatted_reviews_context, get_shopping_cart, get_shopping_cart_for_sse, remove_from_cart, add_to_shopping_cart, check_warehouse_availability, reserve_warehouse_items
 from langchain_core.messages import HumanMessage
 from langgraph.graph import StateGraph, START, END
@@ -19,7 +19,6 @@ class AgentProperties(BaseModel):
 class CoordinatorAgentProperties(BaseModel):
     iteration: int = 0
     final_answer: bool = False
-    plan: List[Delegation] = []
     next_agent: str = ""
 
 class State(BaseModel):
@@ -205,7 +204,6 @@ def agent_stream_wrapper(question: str, thread_id: str) -> dict:
         "coordinator_agent": {
             "iteration": 0,
             "final_answer": False,
-            "plan": [],
             "next_agent": ""
         },
         "product_qna_agent": {
